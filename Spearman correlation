@@ -1,0 +1,9 @@
+# Spearman correlation
+result <- cor.test(
+  mydata$exposure,
+  mydata$outcome,
+  method = "spearman",
+  exact = FALSE
+)
+
+print(result)
