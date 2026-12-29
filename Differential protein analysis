@@ -1,0 +1,19 @@
+# Differential protein analysis
+library(limma)
+
+design <- model.matrix(
+  ~ exposure + cov1 + cov2 + cov3 +
+    cov4 + cov5 + cov6 + cov7,
+  data = mydata
+)
+
+fit <- lmFit(protein_matrix, design)
+fit <- eBayes(fit)
+
+results <- topTable(fit,
+                    coef = 2,
+                    adjust.method = "fdr",
+                    number = Inf)
+
+significant_proteins <- subset(results,
+                               adj.P.Val < 0.05)
