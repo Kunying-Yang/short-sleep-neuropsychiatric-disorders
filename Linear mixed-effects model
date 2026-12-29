@@ -1,0 +1,14 @@
+# Linear mixed-effects model
+library(lme4)
+library(lmerTest)
+
+model <- lmer(
+  outcome ~ time * exposure +
+    cov1 + cov2 + cov3 + cov4 +
+    cov5 + cov6 + cov7 + cov8 +
+    (1 | ID),
+  data = mydata
+)
+
+summary(model)
+confint(model, method = "Wald")
