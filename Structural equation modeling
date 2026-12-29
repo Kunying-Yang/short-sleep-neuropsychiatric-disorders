@@ -29,3 +29,11 @@ summary(fit, fit.measures = TRUE,
 parameterEstimates(fit, standardized = TRUE)
 
 fitMeasures(fit, c("cfi", "tli", "rmsea", "srmr"))
+
+# Proportion mediated
+pe <- parameterEstimates(fit, standardized = TRUE)
+
+indirect <- pe$est[pe$label == "indirect"]
+total <- pe$est[pe$label == "total"]
+
+proportion_mediated <- indirect / total * 100
