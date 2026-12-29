@@ -1,0 +1,31 @@
+# Structural equation modeling
+library(lavaan)
+
+model <- '
+  inflammation =~ protein1 + protein2 +
+                  protein3 + protein4
+
+  inflammation ~ a*exposure +
+                 cov1 + cov2 + cov3 + cov4 +
+                 cov5 + cov6 + cov7
+
+  outcome ~ b*inflammation + c*exposure +
+            cov1 + cov2 + cov3 + cov4 +
+            cov5 + cov6 + cov7
+
+  indirect := a*b
+  direct := c
+  total := c + a*b
+'
+
+fit <- sem(model,
+           data = mydata,
+           estimator = "MLR",
+           std.lv = TRUE)
+
+summary(fit, fit.measures = TRUE,
+        standardized = TRUE)
+
+parameterEstimates(fit, standardized = TRUE)
+
+fitMeasures(fit, c("cfi", "tli", "rmsea", "srmr"))
