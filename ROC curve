@@ -1,0 +1,23 @@
+# Time-dependent ROC curve
+library(timeROC)
+
+risk_score <- as.numeric(
+  predict(enet_model,
+          newx = x_test,
+          s = "lambda.min",
+          type = "link")
+)
+
+roc_result <- timeROC(
+  T = test$time,
+  delta = test$outcome,
+  marker = risk_score,
+  cause = 1,
+  weighting = "marginal",
+  times = prediction_time,
+  iid = TRUE
+)
+
+plot(roc_result, time = prediction_time)
+
+roc_result$AUC
