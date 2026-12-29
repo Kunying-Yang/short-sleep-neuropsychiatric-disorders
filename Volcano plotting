@@ -1,0 +1,16 @@
+# Volcano plotting
+library(ggplot2)
+
+results$significant <- results$adj.P.Val < 0.05
+
+ggplot(results,
+       aes(x = logFC, y = -log10(adj.P.Val))) +
+  geom_point(aes(color = significant)) +
+  geom_hline(yintercept = -log10(0.05),
+             linetype = "dashed") +
+  geom_vline(xintercept = 0,
+             linetype = "dashed") +
+  scale_color_manual(values = c("grey70", "red")) +
+  labs(x = "Effect size",
+       y = "-log10(FDR)") +
+  theme_classic()
