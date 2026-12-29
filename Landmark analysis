@@ -1,0 +1,19 @@
+# Landmark analysis
+library(survival)
+
+landmark_data <- survSplit(
+  Surv(time, outcome) ~ .,
+  data = mydata,
+  cut = c(730, 1825),
+  episode = "period"
+)
+
+models <- lapply(split(landmark_data,
+                       landmark_data$period),
+                 function(d) {
+  coxph(Surv(tstart, time, outcome) ~
+          exposure + cov1 + cov2 + cov3,
+        data = d)
+})
+
+lapply(models, summary)
