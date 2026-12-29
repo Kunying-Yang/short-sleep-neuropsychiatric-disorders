@@ -1,0 +1,18 @@
+# Competing risk analysis
+library(survival)
+library(cmprsk)
+
+# status: 0 = censored, 1 = disease, 2 = death
+model <- coxph(
+  Surv(time, status == 1) ~ exposure +
+    cov1 + cov2 + cov3 + cov4 + cov5,
+  data = mydata
+)
+
+summary(model)
+
+cif <- cuminc(mydata$time,
+              mydata$status,
+              group = mydata$exposure)
+
+plot(cif)
