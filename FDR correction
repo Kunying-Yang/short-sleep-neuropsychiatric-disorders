@@ -1,0 +1,5 @@
+# False discovery rate correction
+results$FDR <- p.adjust(results$P.value,
+                        method = "fdr")
+
+significant_results <- subset(results, FDR < 0.05)
