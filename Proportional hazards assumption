@@ -1,0 +1,7 @@
+# Proportional hazards assumption
+library(survival)
+
+ph_test <- cox.zph(model)
+
+print(ph_test)
+plot(ph_test)
