@@ -1,0 +1,19 @@
+# Gene set enrichment analysis
+library(clusterProfiler)
+
+geneList <- setNames(results$logFC,
+                     rownames(results))
+
+geneList <- sort(geneList, decreasing = TRUE)
+
+set.seed(32)
+
+gsea_result <- GSEA(
+  geneList,
+  TERM2GENE = m_t2g,
+  verbose = TRUE,
+  seed = TRUE,
+  by = "fgsea"
+)
+
+as.data.frame(gsea_result)
