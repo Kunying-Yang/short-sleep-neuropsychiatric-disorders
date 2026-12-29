@@ -1,0 +1,30 @@
+# SHAP analysis
+library(fastshap)
+library(shapviz)
+
+pred_fun <- function(object, newdata) {
+  as.numeric(
+    predict(object,
+            newx = as.matrix(newdata),
+            s = "lambda.min",
+            type = "link")
+  )
+}
+
+set.seed(123)
+
+shap_values <- explain(
+  enet_model,
+  X = as.data.frame(x_train),
+  newdata = as.data.frame(x_test),
+  pred_wrapper = pred_fun,
+  nsim = 100
+)
+
+shap_result <- shapviz(
+  shap_values,
+  X = as.data.frame(x_test)
+)
+
+sv_importance(shap_result, kind = "bar")
+sv_importance(shap_result, kind = "beeswarm")
