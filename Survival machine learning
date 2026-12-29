@@ -1,0 +1,67 @@
+# Survival machine learning
+library(survival)
+library(glmnet)
+library(randomForestSRC)
+library(xgboost)
+
+set.seed(123)
+
+index <- sample(seq_len(nrow(mydata)),
+                floor(0.7 * nrow(mydata)))
+
+train <- mydata[index, ]
+test <- mydata[-index, ]
+
+x_train <- as.matrix(train[, protein_names])
+x_test <- as.matrix(test[, protein_names])
+
+y_train <- Surv(train$time, train$outcome)
+
+# Cox proportional hazard model
+formula <- reformulate(
+  protein_names,
+  response = "Surv(time, outcome)"
+)
+
+cox_model <- coxph(formula, data = train)
+
+# Elastic Net
+enet_model <- cv.glmnet(
+  x_train, y_train,
+  family = "cox", alpha = 0.5
+)
+
+# LASSO
+lasso_model <- cv.glmnet(
+  x_train, y_train,
+  family = "cox", alpha = 1
+)
+
+# Ridge
+ridge_model <- cv.glmnet(
+  x_train, y_train,
+  family = "cox", alpha = 0
+)
+
+# Random survival forest
+rsf_model <- rfsrc(
+  formula,
+  data = train,
+  ntree = 1000
+)
+
+# XGBoost
+dtrain <- xgb.DMatrix(
+  data = x_train,
+  label = ifelse(train$outcome == 1,
+                 train$time, -train$time)
+)
+
+xgb_model <- xgb.train(
+  params = list(
+    objective = "survival:cox",
+    eval_metric = "cox-nloglik"
+  ),
+  data = dtrain,
+  nrounds = 100
+)
