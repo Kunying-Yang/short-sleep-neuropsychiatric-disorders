@@ -1,0 +1,17 @@
+# Joint association analysis
+library(survival)
+
+mydata$group <- interaction(
+  mydata$exposure,
+  mydata$night_shift
+)
+
+mydata$group <- relevel(mydata$group, ref = "0.0")
+
+model <- coxph(
+  Surv(time, outcome) ~ group +
+    cov1 + cov2 + cov3 + cov4 + cov5,
+  data = mydata
+)
+
+summary(model)
