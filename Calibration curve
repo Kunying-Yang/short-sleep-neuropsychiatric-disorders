@@ -1,0 +1,35 @@
+# Calibration curve
+library(survival)
+library(ggplot2)
+
+test$group <- cut(
+  test$predicted_risk,
+  breaks = unique(quantile(
+    test$predicted_risk,
+    probs = seq(0, 1, 0.1)
+  )),
+  include.lowest = TRUE
+)
+
+calibration <- do.call(
+  rbind,
+  lapply(split(test, test$group), function(d) {
+    fit <- survfit(Surv(time, outcome) ~ 1,
+                   data = d)
+
+    data.frame(
+      predicted = mean(d$predicted_risk),
+      observed = 1 - summary(
+        fit, times = prediction_time,
+        extend = TRUE
+      )$surv
+    )
+  })
+)
+
+ggplot(calibration, aes(predicted, observed)) +
+  geom_point() +
+  geom_line() +
+  geom_abline(slope = 1, intercept = 0,
+              linetype = "dashed") +
+  theme_classic()
