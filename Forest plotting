@@ -1,0 +1,15 @@
+# Forest plotting
+library(ggplot2)
+
+ggplot(results, aes(x = HR, y = outcome)) +
+  geom_vline(xintercept = 1,
+             linetype = "dashed") +
+  geom_errorbar(
+    aes(xmin = lower, xmax = upper),
+    orientation = "y",
+    width = 0.2
+  ) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  labs(x = "Hazard ratio (95% CI)", y = NULL) +
+  theme_classic()
