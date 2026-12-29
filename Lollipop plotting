@@ -1,0 +1,13 @@
+# Lollipop plotting
+library(ggplot2)
+
+ggplot(results, aes(x = beta, y = protein)) +
+  geom_segment(
+    aes(x = 0, xend = beta,
+        y = protein, yend = protein),
+    color = "grey80"
+  ) +
+  geom_point(size = 3, color = "red") +
+  labs(x = "Standardized coefficient",
+       y = NULL) +
+  theme_classic()
