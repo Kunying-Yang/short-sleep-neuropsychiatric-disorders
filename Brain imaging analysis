@@ -1,0 +1,19 @@
+# Brain imaging analysis
+library(survival)
+
+# Association between sleep and imaging measures
+model1 <- lm(
+  imaging ~ exposure +
+    cov1 + cov2 + cov3 + cov4 + cov5,
+  data = mydata
+)
+
+# Association between imaging measures and disease
+model2 <- coxph(
+  Surv(time, outcome) ~ imaging +
+    cov1 + cov2 + cov3 + cov4 + cov5,
+  data = mydata
+)
+
+summary(model1)
+summary(model2)
