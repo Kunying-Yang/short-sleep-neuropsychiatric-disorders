@@ -1,0 +1,17 @@
+# Brain imaging plotting
+library(ggseg)
+library(ggplot2)
+
+ggseg(
+  atlas = dk,
+  data = imaging_results,
+  mapping = aes(fill = Z),
+  colour = "white"
+) +
+  scale_fill_gradient2(
+    low = "blue",
+    mid = "white",
+    high = "red",
+    midpoint = 0
+  ) +
+  theme_void()
